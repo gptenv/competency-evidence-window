@@ -1,0 +1,61 @@
+{
+  "request": {
+    "today": 20,
+    "competencies": [
+      {
+        "id": "c1",
+        "lookback_days": 7,
+        "min_score": 80,
+        "min_passing_days": 2
+      },
+      {
+        "id": "c2",
+        "lookback_days": 8,
+        "min_score": 70,
+        "min_passing_days": 1
+      }
+    ],
+    "evidence": [
+      {
+        "competency": "c1",
+        "day": 11,
+        "score": 90
+      },
+      {
+        "competency": "c1",
+        "day": 14,
+        "score": 91
+      },
+      {
+        "competency": "c1",
+        "day": 14,
+        "score": 88
+      },
+      {
+        "competency": "c2",
+        "day": 20,
+        "score": 70
+      }
+    ]
+  },
+  "result": {
+    "competencies": [
+      {
+        "id": "c1",
+        "met": false,
+        "passing_days": [
+          14
+        ],
+        "additional_days_needed": 1
+      },
+      {
+        "id": "c2",
+        "met": true,
+        "passing_days": [
+          20
+        ],
+        "additional_days_needed": 0
+      }
+    ]
+  }
+}

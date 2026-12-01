@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "today": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "competencies": {
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "lookback_days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3650
+          },
+          "min_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "min_passing_days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "id",
+          "lookback_days",
+          "min_score",
+          "min_passing_days"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "evidence": {
+      "maxItems": 500,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "competency": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "day": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "competency",
+          "day",
+          "score"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "today",
+    "competencies",
+    "evidence"
+  ],
+  "additionalProperties": false
+}
